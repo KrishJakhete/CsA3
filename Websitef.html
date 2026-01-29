@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secret Calculator</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Calculator */
+#calculator {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calc-box {
+    width: 260px;
+    background: black;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(160, 32, 240, 0.8);
+}
+
+#display {
+    width: 100%;
+    height: 45px;
+    background: #111;
+    color: #a020f0;
+    font-size: 20px;
+    text-align: right;
+    border: none;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    padding-right: 10px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 8px;
+}
+
+button {
+    height: 40px;
+    background: #6a0dad;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Welcome Screen */
+#welcomeScreen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: black;
+}
+
+#welcomeText {
+    font-size: 80px;
+    color: #a020f0;
+    animation: zoomOut 3s forwards;
+}
+
+@keyframes zoomOut {
+    0% { transform: scale(1); opacity: 1; }
+    70% { transform: scale(4); opacity: 1; }
+    100% { transform: scale(7); opacity: 0; }
+}
+
+/* PDF Viewer */
+#pdfViewer {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Calculator -->
+<div id="calculator">
+    <div class="calc-box">
+        <input type="text" id="display" disabled>
+
+        <div class="buttons">
+            <button onclick="press('7')">7</button>
+            <button onclick="press('8')">8</button>
+            <button onclick="press('9')">9</button>
+            <button onclick="press('/')">÷</button>
+
+            <button onclick="press('4')">4</button>
+            <button onclick="press('5')">5</button>
+            <button onclick="press('6')">6</button>
+            <button onclick="press('*')">×</button>
+
+            <button onclick="press('1')">1</button>
+            <button onclick="press('2')">2</button>
+            <button onclick="press('3')">3</button>
+            <button onclick="press('-')">−</button>
+
+            <button onclick="press('0')">0</button>
+            <button onclick="press('.')">.</button>
+            <button onclick="enter()">=</button>
+            <button onclick="press('+')">+</button>
+        </div>
+    </div>
+</div>
+
+<!-- Welcome -->
+<div id="welcomeScreen">
+    <div id="welcomeText">WELCOME</div>
+</div>
+
+<!-- PDF -->
+<div id="pdfViewer">
+    <iframe src="Blue and Orange Modern Emotional Intelligence Leadership Presentation.pdf"></iframe>
+</div>
+
+<script>
+const SECRET_CODE = "2026";
+
+function press(val) {
+    display.value += val;
+}
+
+function enter() {
+    if (display.value === SECRET_CODE) {
+        document.getElementById("calculator").style.display = "none";
+        document.getElementById("welcomeScreen").style.display = "flex";
+
+        setTimeout(() => {
+            document.getElementById("welcomeScreen").style.display = "none";
+            document.getElementById("pdfViewer").style.display = "block";
+        }, 3000);
+    }
+}
+</script>
+
+</body>
+</html>
